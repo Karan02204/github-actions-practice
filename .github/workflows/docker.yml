@@ -21,3 +21,11 @@ jobs:
           registry: docker.io
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }} 
+
+      - name: Push to ghcr
+        uses: mr-smithers-excellent/docker-build-push@v7
+        with:
+          image: ghcr.io/karan02204/github-actions
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
